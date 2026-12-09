@@ -21,3 +21,21 @@ El audio va directo del navegador al proveedor de voz, sin pasar por el backend,
 3. Abrir http://localhost:3000 en Chrome o Edge, con auriculares, y ponerse **Disponible**.
 
 Para desarrollar, ver los README de cada proyecto (backend con `--watch` y frontend con `npm run dev`).
+
+## Comandos útiles
+
+Desde la raíz del proyecto:
+
+| Para… | Comando |
+|---|---|
+| Levantar todo en segundo plano | `docker compose up --build -d` |
+| Ver qué está corriendo | `docker compose ps` |
+| Ver los logs | `docker compose logs -f` |
+| Bajar todo | `docker compose down` |
+
+## Si no levanta
+
+- **"port is already allocated" o "container name already in use":** algo ya usa el puerto 3000 u 8000, o quedó un contenedor de una versión anterior. Bajá todo con `docker compose down` y volvé a levantar. El compose de la raíz y el de `BackendSimulador` comparten el proyecto `simulador-llamadas`, así que manejan los mismos contenedores.
+- **La página no carga:** el frontend está en http://localhost:3000. El 5173 es solo para desarrollo con `npm run dev`.
+- **No toma el micrófono:** abrí la página en Chrome o Edge. El navegador integrado de la app de Claude bloquea el micrófono.
+- **Cambiaste el `.env`:** se aplica al recrear el contenedor con `docker compose up -d --force-recreate`.

@@ -119,11 +119,13 @@ curl.exe https://generativelanguage.googleapis.com/v1beta/models -H "x-goog-api-
 ## Puesta en marcha
 
 1. Completar `OPENAI_API_KEY` y/o `GEMINI_API_KEY` en el archivo `.env` (hay una plantilla en `.env.example`).
-2. Levantar todo (backend + frontend) desde la raíz del proyecto, o solo el backend desde esta carpeta:
+2. Levantar todo (backend + frontend) **desde la raíz del proyecto**, no desde esta carpeta:
 
    ```bash
-   docker compose up --build --force-recreate --watch
+   docker compose up --build --watch
    ```
+
+   El compose de esta carpeta solo tiene el backend. Comparte el proyecto con el de la raíz, así que un `docker compose down` corrido acá baja el backend y deja al frontend sin red. Si eso pasa, desde la raíz: `docker compose down` y después `docker compose up --build -d`.
 
 3. Abrir el frontend (http://localhost:3000 con Docker, o http://localhost:5173 con `npm run dev`).
    El cliente de prueba de bajo nivel sigue en http://localhost:8000/dev.

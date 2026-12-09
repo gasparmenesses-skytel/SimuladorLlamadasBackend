@@ -1,3 +1,8 @@
+# Para levantar el simulador completo usá el compose de la RAÍZ (este solo tiene el backend).
+# Mismo nombre de proyecto que el de la raíz: los dos manejan los mismos contenedores
+# en vez de chocar por el nombre y el puerto.
+name: simulador-llamadas
+
 services:
   backend:
     build: .

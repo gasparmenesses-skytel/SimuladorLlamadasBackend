@@ -1,6 +1,8 @@
 # Levanta el simulador completo: backend (FastAPI) + frontend (React servido por nginx).
 #   docker compose up --build
 # Frontend: http://localhost:3000 · Backend: http://localhost:8000
+name: simulador-llamadas
+
 include:
   - BackendSimulador/docker-compose.yml
 
